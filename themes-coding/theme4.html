@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyperdrive 3D Tunnel Theme</title>
+
+<style>
+body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+	background: #000;
+	margin: 0;
+	overflow: hidden;
+	perspective: 300px; /* Isse depth ekdum sharp space tunnel jaisi dikhegi */
+}
+
+.container {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+/* --- Hyperdrive Tunnel Elements --- */
+.tunnel {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	transform-style: preserve-3d;
+}
+
+.ring-3d {
+	position: absolute;
+	width: 300px;
+	height: 300px;
+	top: calc(50% - 150px);
+	left: calc(50% - 150px);
+	border: 8px dashed #00d2ff;
+	border-radius: 20px; /* Square aur circle ka cool hybrid blend */
+	box-shadow: 0 0 30px #00d2ff, inset 0 0 30px #00d2ff;
+	transform-style: preserve-3d;
+	animation: warpSpeed 3s linear infinite;
+	animation-delay: calc(var(--i) * -0.6s); /* Alag alag delays se infinite chain banegi */
+	opacity: 0;
+}
+
+/* Har alternate ring ka color orange taaki cyber contrast mile */
+.ring-3d:nth-child(even) {
+	border-color: #ff6a00;
+	box-shadow: 0 0 30px #ff6a00, inset 0 0 30px #ff6a00;
+}
+
+@keyframes warpSpeed {
+	0% {
+		transform: translateZ(-600px) rotate(0deg);
+		opacity: 0;
+	}
+	10% {
+		opacity: 1;
+	}
+	90% {
+		opacity: 1;
+	}
+	100% {
+		transform: translateZ(300px) rotate(180deg); /* Rings screen ke bahar ki taraf aayengi ghumte hue */
+		opacity: 0;
+	}
+}
+
+/* --- Ultimate Cyber Neon Button --- */
+.next-btn {
+	position: absolute;
+	bottom: 40px;
+	background: rgba(0, 0, 0, 0.9);
+	color: #ff6a00;
+	text-decoration: none;
+	font-family: 'Segoe UI', sans-serif;
+	font-size: 18px;
+	font-weight: bold;
+	letter-spacing: 1px;
+	padding: 14px 40px;
+	border: 2px solid #ff6a00;
+	border-radius: 30px;
+	box-shadow: 0 0 15px rgba(255, 106, 0, 0.4), inset 0 0 10px rgba(255, 106, 0, 0.2);
+	transition: all 0.3s ease;
+	cursor: pointer;
+	z-index: 99999;
+}
+
+.next-btn:hover {
+	background: #ff6a00;
+	color: #000;
+	box-shadow: 0 0 25px #ff6a00, 0 0 50px rgba(255, 106, 0, 0.8);
+	border-color: #00d2ff; /* Hover par color switch effect */
+	transform: scale(1.05);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+	<div class="tunnel">
+		<div class="ring-3d" style="--i:1;"></div>
+		<div class="ring-3d" style="--i:2;"></div>
+		<div class="ring-3d" style="--i:3;"></div>
+		<div class="ring-3d" style="--i:4;"></div>
+		<div class="ring-3d" style="--i:5;"></div>
+	</div>
+
+	<a href="design.html" class="next-btn">Reset Loop ↺</a>
+
+</div>
+
+</body>
+</html>

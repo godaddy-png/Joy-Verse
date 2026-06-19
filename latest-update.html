@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joy Verse - Latest Updates</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background: radial-gradient(circle at center, #0d1117 0%, #05070a 100%);
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow-x: hidden;
+        padding: 40px 20px;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 50px;
+        position: relative;
+    }
+
+    header h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        background: linear-gradient(45deg, #00f0ff, #ff007f);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-transform: uppercase;
+        filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.3));
+    }
+
+    header p {
+        color: #8b949e;
+        margin-top: 10px;
+        font-size: 1.1rem;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        width: 100%;
+        max-width: 1100px;
+        z-index: 2;
+    }
+
+    .update-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 25px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .update-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-cyan { border-bottom: 4px solid #00f0ff; }
+    .card-pink { border-bottom: 4px solid #ff007f; }
+    .card-gold { border-bottom: 4px solid #ffaa00; }
+
+    .badge {
+        display: inline-block;
+        padding: 5px 12px;
+        font-size: 11px;
+        font-weight: bold;
+        text-transform: uppercase;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        width: fit-content;
+        letter-spacing: 1px;
+    }
+    .badge-cyan { background: rgba(0, 240, 255, 0.2); color: #00f0ff; }
+    .badge-pink { background: rgba(255, 0, 127, 0.2); color: #ff007f; }
+    .badge-gold { background: rgba(255, 170, 0, 0.2); color: #ffaa00; }
+
+    .update-card h2 {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+        color: #f0f6fc;
+    }
+
+    .update-card p {
+        color: #8b949e;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    /* 3D Glassy Float Emojis (No broken file loops) */
+    .card-text-icon {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        font-size: 2.2rem;
+        opacity: 0.25;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+    .update-card:hover .card-text-icon {
+        opacity: 0.8;
+        transform: scale(1.2) rotate(10deg);
+    }
+
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.95rem;
+        padding: 12px 20px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-align: center;
+    }
+
+    .btn-cyan { background: #00f0ff; color: #000; }
+    .btn-cyan:hover { box-shadow: 0 0 15px #00f0ff; transform: scale(1.02); }
+
+    .btn-pink { background: #ff007f; color: #fff; }
+    .btn-pink:hover { box-shadow: 0 0 15px #ff007f; transform: scale(1.02); }
+
+    .btn-gold { border: 2px solid #ffaa00; color: #ffaa00; background: transparent; }
+    .btn-gold:hover { background: #ffaa00; color: #000; box-shadow: 0 0 15px #ffaa00; }
+
+    .back-btn {
+        margin-top: 50px;
+        background: transparent;
+        color: #8b949e;
+        border: 1px solid #30363d;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: all 0.3s;
+    }
+
+    .back-btn:hover {
+        color: #fff;
+        border-color: #8b949e;
+        background: rgba(255,255,255,0.02);
+    }
+</style>
+</head>
+<body>
+
+    <header>
+        <h1>Latest Updates</h1>
+        <p>Joy Verse Project Engine Status & Patch Notes</p>
+    </header>
+
+    <div class="dashboard-grid">
+
+        <!-- CARD 1: CAR RACING UPDATE -->
+        <div class="update-card card-cyan">
+            <div class="card-text-icon">🏎️</div>
+            <div>
+                <span class="badge badge-cyan">Patch v1.2</span>
+                <h2>Car Racing Upgrade</h2>
+                <p>Naya <b>Bot Red</b> chalne ke liye taiyar hai jiski speed pehle se 20% zyada hai! Nitro fire effect ke lag ko theek kar diya gaya hai aur track road smooth ho chuka hai.</p>
+            </div>
+            <a href="car-racing-game/car-racing.html" class="action-btn btn-cyan">Test Driving →</a>
+        </div>
+
+        <!-- CARD 2: BUBBLE POP GAME -->
+        <div class="update-card card-pink">
+            <div class="card-text-icon">🎈</div>
+            <div>
+                <span class="badge badge-pink">New Feature</span>
+                <h2>Bubble Pop Score System</h2>
+                <p>Coins score logic live ho gayi hai! Ab lagatar same color ke bubbles pop karne par <b>Double Coin Booster</b> active hoga. Apne purane score ko tod kar trophy jeeto.</p>
+            </div>
+            <!-- Sahi path connect kar diya hai -->
+            <a href="pop-bubbles-game/pop-bubbles.html" class="action-btn btn-pink">Pop Now !</a>
+        </div>
+
+        <!-- CARD 3: FEEDBACK / GOOGLE FORM -->
+        <div class="update-card card-gold">
+            <div class="card-text-icon">🏆</div>
+            <div>
+                <span class="badge badge-gold">Community</span>
+                <h2>Join JoyVerse Council</h2>
+                <p>Aapko hamara agla 3D Theme ya naya game kaunsa chahiye? Form bhariye aur bataiye. Top responders ka naam ahli baar Live Leaderboard par chamkega!</p>
+            </div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScqbG3Bl0xTuSkkzPsz264YV5YDf3XrKC8rIgb61FtNfE0r4A/viewform?usp=publish-editor" target="_blank" class="action-btn btn-gold">Give Feedback</a>
+        </div>
+
+    </div>
+
+    <!-- Wapas home page par jaane ke liye link set hai -->
+    <a href="index.html" class="back-btn">← Back to Hub</a>
+
+</body>
+</html>

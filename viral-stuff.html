@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joy Verse - AI Gamer Roaster</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        background: #030008;
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* --- Cyberpunk Grid Background --- */
+    body::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-image: linear-gradient(rgba(255, 0, 127, 0.02) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(255, 0, 127, 0.02) 1px, transparent 1px);
+        background-size: 40px 40px;
+        z-index: 1;
+    }
+
+    .roast-container {
+        position: relative;
+        z-index: 10;
+        background: rgba(15, 10, 25, 0.7);
+        border: 2px solid rgba(255, 0, 127, 0.2);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.7), 0 0 30px rgba(255, 0, 127, 0.1);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        padding: 40px;
+        width: 92%;
+        max-width: 550px;
+        text-align: center;
+    }
+
+    .hide { display: none !important; }
+
+    /* --- Form Design --- */
+    h1 {
+        font-size: 2.5rem;
+        background: linear-gradient(45deg, #ff007f, #7000ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+        font-weight: 900;
+    }
+
+    p.subtitle { color: #8a99ad; margin-bottom: 30px; font-size: 0.95rem; }
+
+    .form-group {
+        text-align: left;
+        margin-bottom: 22px;
+    }
+
+    label {
+        display: block;
+        color: #ff007f;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+    }
+
+    input[type="text"], select {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 14px;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    input[type="text"]:focus, select:focus {
+        border-color: #ff007f;
+        box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+    }
+
+    /* --- Loading/Scanning Component --- */
+    .scanner-box {
+        padding: 30px 0;
+    }
+    .scan-bar {
+        width: 100%;
+        height: 6px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 3px;
+        overflow: hidden;
+        margin-top: 15px;
+    }
+    .scan-progress {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #ff007f, #7000ff);
+        box-shadow: 0 0 15px #ff007f;
+        animation: loadProgress 3s linear forwards;
+    }
+    @keyframes loadProgress {
+        0% { width: 0%; }
+        100% { width: 100%; }
+    }
+
+    /* --- Custom Glowing Button --- */
+    .cyber-btn {
+        background: linear-gradient(45deg, #ff007f, #7000ff);
+        color: white;
+        border: none;
+        padding: 15px 35px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        border-radius: 12px;
+        cursor: pointer;
+        width: 100%;
+        box-shadow: 0 5px 20px rgba(255, 0, 127, 0.3);
+        text-transform: uppercase;
+        transition: all 0.3s;
+    }
+    .cyber-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(255, 0, 127, 0.5);
+    }
+
+    /* --- Final Certificate Card (Social Media Ready) --- */
+    .roast-card {
+        background: linear-gradient(135deg, rgba(30, 10, 50, 0.8) 0%, rgba(10, 5, 25, 0.9) 100%);
+        border: 2px dashed #7000ff;
+        border-radius: 16px;
+        padding: 25px;
+        margin: 25px 0;
+        text-align: center;
+        box-shadow: inset 0 0 20px rgba(112, 0, 255, 0.2);
+    }
+
+    .roast-card h3 {
+        color: #ffaa00;
+        font-size: 1.6rem;
+        margin-bottom: 5px;
+    }
+    .title-tag {
+        display: inline-block;
+        background: #ff007f;
+        color: white;
+        font-size: 0.85rem;
+        font-weight: 800;
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+    .roast-text {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        color: #e2e8f0;
+        font-style: italic;
+        margin-bottom: 15px;
+    }
+    
+    .watermark {
+        font-size: 0.8rem;
+        color: rgba(255,255,255,0.2);
+        letter-spacing: 1px;
+    }
+
+    .share-hint {
+        color: #00f0ff;
+        font-size: 0.9rem;
+        font-weight: bold;
+        margin-top: 15px;
+        animation: blink 1.5s infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+    .back-link {
+        display: inline-block;
+        margin-top: 20px;
+        color: #8a99ad;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+    .back-link:hover { color: white; }
+</style>
+</head>
+<body>
+
+<div class="roast-container">
+    
+    <!-- STEP 1: INPUT INFO SCREEN -->
+    <div id="form-screen">
+        <h1>AI PERSONA ROASTER</h1>
+        <p class="subtitle">Enter details to let our brutal AI scan your true gaming status.</p>
+        
+        <div class="form-group">
+            <label>Gamer Name</label>
+            <input type="text" id="username" placeholder="Type your gaming name..." autocomplete="off">
+        </div>
+
+        <div class="form-group">
+            <label>Your Primary Class/Role</label>
+            <select id="game-role">
+                <option value="Sniper">Aggressive Sniper</option>
+                <option value="Rusher">Brainless Rusher</option>
+                <option value="Camper">Snake Camper (Ghaas ka keda)</option>
+                <option value="Noob">Team ka Bojh (Support Player)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Your Biggest Habit</label>
+            <select id="habit">
+                <option value="die-first">Pehle rush karke turant mar jana</option>
+                <option value="blame-wifi">Marne ke baad bolna 'Ping high tha'</option>
+                <option value="loot-all">Fight chhod ke pehle akele loot karna</option>
+                <option value="revive-me">Pura time 'Revive Me' chilana</option>
+            </select>
+        </div>
+
+        <button class="cyber-btn" onclick="startScanning()">START AI ANALYSIS ⚡</button>
+    </div>
+
+    <!-- STEP 2: SCANNING SCREEN -->
+    <div id="loading-screen" class="hide">
+        <h2 style="color: #ff007f; letter-spacing: 1px;">SCANNING BRAIN CELLS...</h2>
+        <p id="loading-text" style="color:#8a99ad; margin-top: 10px;">Accessing memory logs...</p>
+        <div class="scan-bar">
+            <div class="scan-progress"></div>
+        </div>
+    </div>
+
+    <!-- STEP 3: THE FINAL BRUTAL ROAST CARD -->
+    <div id="result-screen" class="hide">
+        <h1>AI SCANNED PROFILE</h1>
+        
+        <div class="roast-card">
+            <h3 id="card-name">GAMER_NAME</h3>
+            <div class="title-tag" id="card-title">TITLE</div>
+            <p class="roast-text" id="card-roast">"Brutal text comes here..."</p>
+            <div class="watermark">VERIFIED BY JOYVERSE.AI</div>
+        </div>
+
+        <p class="share-hint">📸 Take a Screenshot & Post on WhatsApp Status!</p>
+        
+        <button class="cyber-btn" style="margin-top: 20px;" onclick="resetRoaster()">ROAST ANOTHER FRIEND 🔄</button>
+        <br>
+        <a href="index.html" class="back-link">← Return to Main Base</a>
+    </div>
+
+</div>
+
+<script>
+    function startScanning() {
+        let name = document.getElementById('username').value.trim();
+        if(name === "") {
+            alert("Bhai naam toh daal do pehle!");
+            return;
+        }
+
+        document.getElementById('form-screen').classList.add('hide');
+        document.getElementById('loading-screen').classList.remove('hide');
+
+        // Funny Loading Text Rotation
+        let phrases = ["Analyzing aim accuracy (0% found)...", "Checking system components...", "Calculating total deaths...", "Formulating ultimate insult..."];
+        let count = 0;
+        let textInterval = setInterval(() => {
+            if(count < phrases.length) {
+                document.getElementById('loading-text').innerText = phrases[count];
+                count++;
+            }
+        }, 700);
+
+        // Transition to Result Screen after 3 seconds
+        setTimeout(() => {
+            clearInterval(textInterval);
+            generateRoast(name);
+        }, 3000);
+    }
+
+    function generateRoast(name) {
+        let role = document.getElementById('game-role').value;
+        let habit = document.getElementById('habit').value;
+        
+        let finalTitle = "";
+        let finalRoast = "";
+
+        // Custom Sarcastic logic generation
+        if (role === "Sniper") {
+            finalTitle = "Misguided Target Shooter 🎯";
+            finalRoast = `Aise Sniper banenge ${name} babu? Target samne hota hai aur goli aasman mein chalti hai. Isse accha toh dushman khud hi mar jaye tumhara aim dekh kar!`;
+        } else if (role === "Rusher") {
+            finalTitle = "Lobby Speedrunner 🏃‍♂️";
+            finalRoast = `${name} ka ek hi sapna hai - Plane se utro, akele bina gun ke rush karo, aur maut ka swad chakh kar wapas seedha Lobby mein dikho!`;
+        } else if (role === "Camper") {
+            finalTitle = "Professional Grass Mattress 🐍";
+            finalRoast = `Dushman dhoondta reh jata hai aur hamare ${name} saanp bankar ghaas mein sote hain. Game kam, Discovery channel zyada lagta hai inka gameplay!`;
+        } else {
+            finalTitle = "Free Backpack Loader 🎒";
+            finalRoast = `Team ke sabse bade bojh! ${name} ka main kaam sirf dushman ki goli khana aur dosto se loot mangna hai. Tumhare bina squad zyada khush rehti hai!`;
+        }
+
+        // Habit specific addition for pure context roast
+        if (habit === "blame-wifi") {
+            finalRoast += " Aur haan, jab khud se kuch na ho paye toh poora dosh apne Wi-Fi ke 999+ ping par daal dena sabse aasan hai na?";
+        } else if (habit === "loot-all") {
+            finalRoast += " Jab team ko fire support chahiye hota hai, ye bhai sahab door kisi kone mein baith kar akele box loot rahe hote hain!";
+        } else if (habit === "revive-me") {
+            finalRoast += " Pure game mein dosto ka sar dard karne ke liye 'Revive Me, Revive Me' ka gaana jo chalate rehte ho background mein!";
+        } else {
+            finalRoast += " Sabse pehle marne ka record guinness book mein darj hona chahiye tumhara!";
+        }
+
+        // Inject inside HTML card
+        document.getElementById('card-name').innerText = name.toUpperCase();
+        document.getElementById('card-title').innerText = finalTitle;
+        document.getElementById('card-roast').innerText = `"${finalRoast}"`;
+
+        document.getElementById('loading-screen').classList.add('hide');
+        document.getElementById('result-screen').classList.remove('hide');
+    }
+
+    function resetRoaster() {
+        document.getElementById('username').value = "";
+        document.getElementById('result-screen').classList.add('hide');
+        document.getElementById('form-screen').classList.remove('hide');
+    }
+</script>
+</body>
+</html>

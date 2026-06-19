@@ -1,0 +1,254 @@
+<html>
+<head>
+<title>Catch Game ULTRA FINAL</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+
+    /* Side background */
+    background-image:url("uu.jpg"); 
+    background-size:cover;
+}
+
+/* Game area */
+#game{
+    width:400px;
+    height:100vh;
+    margin:auto;
+    position:relative;
+    overflow:hidden;
+
+    /* 🔥 Game field image */
+    background-image:url("field.jpg");
+    background-size:cover;
+    background-position:center;
+}
+
+/* Basket */
+#player{
+    width:120px;
+    height:40px;
+    position:absolute;
+    bottom:20px;
+    left:140px;
+    background:brown;
+    border-radius:0 0 20px 20px;
+    border:4px solid #5a2d0c;
+}
+
+/* Balls */
+.ball{
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    position:absolute;
+    top:0;
+    background:yellow;
+}
+
+/* Power colors */
+.red{ background:red; }
+.blue{ background:blue; }
+.white{ background:white; }
+.orange{ background:orange; }
+
+/* UI */
+#score{
+    position:fixed;
+    top:10px;
+    left:10px;
+    color:white;
+}
+
+#lives{
+    position:fixed;
+    top:40px;
+    left:10px;
+    color:red;
+}
+
+#timer{
+    position:fixed;
+    top:10px;
+    right:10px;
+    color:cyan;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="score">Score: 0</div>
+<div id="lives">Lives: ❤️❤️❤️❤️❤️</div>
+<div id="timer"></div>
+
+<div id="game">
+    <div id="player"></div>
+</div>
+
+<script>
+let player = document.getElementById("player");
+let game = document.getElementById("game");
+
+let scoreDisplay = document.getElementById("score");
+let livesDisplay = document.getElementById("lives");
+let timerDisplay = document.getElementById("timer");
+
+let playerLeft = 140;
+let playerTop = window.innerHeight - 60;
+
+let score = 0;
+let lives = 5;
+let speed = 4;
+
+let immortal=false;
+let magnet=false;
+let big=false;
+
+/* 🖱️ MOUSE CONTROL (NEW) */
+game.addEventListener("mousemove", function(e){
+
+    let rect = game.getBoundingClientRect();
+
+    let x = e.clientX - rect.left;
+    let y = e.clientY - rect.top;
+
+    playerLeft = x - 60;
+    playerTop = y - 20;
+
+    if(playerLeft < 0) playerLeft = 0;
+    if(playerLeft > 280) playerLeft = 280;
+
+    if(playerTop < 0) playerTop = 0;
+    if(playerTop > window.innerHeight - 80) playerTop = window.innerHeight - 80;
+
+    player.style.left = playerLeft+"px";
+    player.style.top = playerTop+"px";
+});
+
+/* Timer */
+function startTimer(seconds, color){
+    let time=seconds;
+    timerDisplay.innerText="⏳ "+time+"s";
+
+    let t=setInterval(function(){
+        time--;
+        timerDisplay.innerText="⏳ "+time+"s";
+
+        if(time<=0){
+            clearInterval(t);
+            timerDisplay.innerText="";
+            player.style.boxShadow="none";
+
+            immortal=false;
+            magnet=false;
+
+            if(big){
+                player.style.width="120px";
+                big=false;
+            }
+        }
+    },1000);
+
+    player.style.boxShadow="0 0 20px "+color;
+}
+
+/* Ball */
+function createBall(){
+    let ball=document.createElement("div");
+    ball.classList.add("ball");
+
+    let type="normal";
+    let r=Math.random();
+
+    if(r<0.1){ ball.classList.add("red"); type="red"; }
+    else if(r<0.2){ ball.classList.add("blue"); type="blue"; }
+    else if(r<0.3){ ball.classList.add("white"); type="white"; }
+    else if(r<0.4){ ball.classList.add("orange"); type="orange"; }
+
+    let x=Math.random()*370;
+    ball.style.left=x+"px";
+
+    game.appendChild(ball);
+
+    let top=0;
+
+    let fall=setInterval(function(){
+
+        let ballLeft=parseInt(ball.style.left);
+
+        if(magnet){
+            let center=playerLeft+60;
+            if(ballLeft<center) ballLeft+=5;
+            else ballLeft-=5;
+            ball.style.left=ballLeft+"px";
+        }
+
+        top+=speed;
+        ball.style.top=top+"px";
+
+        let p=player.getBoundingClientRect();
+        let b=ball.getBoundingClientRect();
+
+        /* Catch */
+        if(b.bottom>=p.top && b.left<p.right && b.right>p.left){
+
+            ball.remove();
+            clearInterval(fall);
+
+            if(type==="red"){
+                immortal=true;
+                startTimer(10,"red");
+            }
+            else if(type==="blue"){
+                score+=1000;
+            }
+            else if(type==="white"){
+                magnet=true;
+                startTimer(10,"white");
+            }
+            else if(type==="orange"){
+                big=true;
+                player.style.width="200px";
+                startTimer(10,"orange");
+            }
+            else{
+                score+=100;
+            }
+
+            scoreDisplay.innerText="Score: "+score;
+        }
+
+        /* Miss */
+        if(top>window.innerHeight){
+            ball.remove();
+            clearInterval(fall);
+
+            if(!immortal){
+                score-=500;
+                if(score<0) score=0;
+                scoreDisplay.innerText="Score: "+score;
+
+                if(score===0){
+                    lives--;
+                    livesDisplay.innerText="Lives: "+"❤️".repeat(lives);
+
+                    if(lives===0){
+                        alert("💀 Game Over!");
+                        location.reload();
+                    }
+                }
+            }
+        }
+
+    },20);
+}
+
+setInterval(createBall,900);
+</script>
+
+</body>
+</html>
